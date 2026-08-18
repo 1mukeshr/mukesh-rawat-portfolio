@@ -4,6 +4,26 @@ export function prettyUrl(url) {
 
 export const projects = [
   {
+    id: 'mukesh-rawat-portfolio',
+    name: 'Mukesh Rawat Portfolio',
+    category: 'Personal Portfolio',
+    image: '/projects/mukesh-rawat-portfolio.png',
+    url: 'https://mukesh-rawat-portfolio.vercel.app',
+    displayUrl: 'https://mukesh-rawat-portfolio.vercel.app',
+    github: 'https://github.com/1mukeshr/mukesh-rawat-portfolio',
+    description:
+      'This personal portfolio — React and Vite, with live project work, experience, services and a contact flow.',
+    features: [
+      'Responsive portfolio UI',
+      'Featured live projects',
+      'Experience timeline',
+      'Services and contact',
+      'Resume page',
+      'Dark and light theme',
+    ],
+    tech: ['React.js', 'JavaScript', 'Vite', 'Vercel'],
+  },
+  {
     id: 'pahadlink-harvest',
     name: 'PahadLink Harvest',
     category: 'E-Commerce',
