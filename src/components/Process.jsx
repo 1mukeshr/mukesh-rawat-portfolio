@@ -1,23 +1,23 @@
 import {
-  MdChatBubbleOutline,
-  MdCode,
-  MdHub,
-  MdMap,
-  MdPalette,
-  MdRocketLaunch,
-  MdSpeed,
-} from 'react-icons/md'
+  FiActivity,
+  FiCode,
+  FiLayers,
+  FiLink,
+  FiMessageCircle,
+  FiPenTool,
+  FiUploadCloud,
+} from 'react-icons/fi'
 import SectionHeading from './common/SectionHeading'
 import { processSteps } from '../data/content'
 
 const steps = [
-  { ...processSteps[0], icon: MdChatBubbleOutline },
-  { ...processSteps[1], icon: MdMap },
-  { ...processSteps[2], icon: MdPalette },
-  { ...processSteps[3], icon: MdCode },
-  { ...processSteps[4], icon: MdHub },
-  { ...processSteps[5], icon: MdSpeed },
-  { ...processSteps[6], icon: MdRocketLaunch },
+  { ...processSteps[0], icon: FiMessageCircle, tone: 'tone-ui' },
+  { ...processSteps[1], icon: FiLayers, tone: 'tone-react' },
+  { ...processSteps[2], icon: FiPenTool, tone: 'tone-ui' },
+  { ...processSteps[3], icon: FiCode, tone: 'tone-html' },
+  { ...processSteps[4], icon: FiLink, tone: 'tone-postman' },
+  { ...processSteps[5], icon: FiActivity, tone: 'tone-speed' },
+  { ...processSteps[6], icon: FiUploadCloud, tone: 'tone-ai' },
 ]
 
 export default function Process() {
@@ -25,48 +25,29 @@ export default function Process() {
     <section className="section" id="process">
       <div className="section-inner">
         <SectionHeading
-          kicker="09 — Method"
+          kicker="09 - Method"
           title="How I Build"
           subtitle="A clear path from requirements to a production-ready frontend."
         />
 
-        <div className="process-row">
-          <div className="process-row-line" />
-          <div className="process-steps">
-            {steps.map((step) => {
-              const Icon = step.icon
-              return (
-                <article className="process-step" key={step.id}>
-                  <span className="brand-mark brand-fill process-dot">
-                    <Icon aria-hidden />
-                  </span>
-                  <em>{step.id}</em>
-                  <strong>{step.title}</strong>
-                  <p>{step.text}</p>
-                </article>
-              )
-            })}
-          </div>
-        </div>
-
-        <div className="process-stack">
-          <div className="process-stack-line" />
+        <ol className="process-track">
           {steps.map((step) => {
             const Icon = step.icon
             return (
-              <article className="process-mobile" key={step.id}>
-                <span className="brand-mark brand-fill process-dot">
-                  <Icon aria-hidden />
+              <li className="process-step" key={step.id}>
+                <span className="process-rail">
+                  <span className={`icon-well ${step.tone}`}>
+                    <Icon aria-hidden />
+                  </span>
                 </span>
-                <div className="card card-hover process-mobile-card">
-                  <em>{step.id}</em>
-                  <strong>{step.title}</strong>
+                <div className="process-copy">
+                  <h3>{step.title}</h3>
                   <p>{step.text}</p>
                 </div>
-              </article>
+              </li>
             )
           })}
-        </div>
+        </ol>
       </div>
     </section>
   )

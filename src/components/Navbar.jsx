@@ -1,4 +1,4 @@
-import { useState } from 'react'
+import { useEffect, useState } from 'react'
 import { useLocation, useNavigate } from 'react-router-dom'
 import { FiMenu, FiMoon, FiSun, FiX } from 'react-icons/fi'
 import BrandLogo from './common/BrandLogo'
@@ -13,6 +13,11 @@ export default function Navbar() {
   const navigate = useNavigate()
   const location = useLocation()
   const dark = mode === 'dark'
+
+  useEffect(() => {
+    document.body.classList.toggle('is-locked', open)
+    return () => document.body.classList.remove('is-locked')
+  }, [open])
 
   const go = (href) => {
     setOpen(false)
@@ -35,10 +40,8 @@ export default function Navbar() {
             go('#home')
           }}
         >
-          <span className="brand-copy">
-            <BrandLogo className="brand-logo-sm" title="" />
-            <span>{siteConfig.role}</span>
-          </span>
+          <BrandLogo className="brand-logo-sm" title="" />
+          <span className="header-role">{siteConfig.role}</span>
         </a>
 
         <nav className="site-nav" aria-label="Primary">
@@ -61,7 +64,13 @@ export default function Navbar() {
           <button className="btn btn-primary header-contact" type="button" onClick={() => go('#contact')}>
             Contact
           </button>
-          <button className="icon-btn icon-btn-lg menu-toggle" type="button" aria-label="Open menu" onClick={() => setOpen(true)}>
+          <button
+            className="icon-btn menu-toggle"
+            type="button"
+            aria-label="Open menu"
+            aria-expanded={open}
+            onClick={() => setOpen(true)}
+          >
             <FiMenu />
           </button>
         </div>

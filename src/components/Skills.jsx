@@ -71,21 +71,18 @@ export default function Skills() {
     () => skillCategories.find((category) => category.id === active) || skillCategories[0],
     [active],
   )
-  const count = group.items.length
-  const dense = count > 7 ? ' orbit-dense' : ''
 
   return (
     <section className="section" id="skills">
       <div className="section-inner">
         <SectionHeading
-          align="center"
-          kicker="02 — Stack"
+          kicker="02 - Stack"
           title="Skills"
           subtitle="A practical frontend toolkit spanning UI implementation, AI and Cursor workflows, CMS work, performance and mobile interfaces."
         />
 
-        <div className="skills-layout">
-          <div className="skill-tabs">
+        <div className="skills-board">
+          <div className="skill-tabs" role="tablist" aria-label="Skill categories">
             {skillCategories.map((category) => {
               const selected = category.id === active
               const tab = tabIcons[category.id]
@@ -94,8 +91,12 @@ export default function Skills() {
               return (
                 <button
                   key={category.id}
+                  id={`skill-tab-${category.id}`}
                   className={`skill-tab${selected ? ' is-active' : ''}`}
                   type="button"
+                  role="tab"
+                  aria-selected={selected}
+                  aria-controls="skills-panel"
                   onClick={() => setActive(category.id)}
                 >
                   <span className="skill-tab-label">
@@ -106,35 +107,23 @@ export default function Skills() {
                     ) : null}
                     {category.label}
                   </span>
-                  <em>{String(category.items.length).padStart(2, '0')}</em>
                 </button>
               )
             })}
           </div>
 
-          <div className={`orbit-stage skills-orbit orbit-n-${count}${dense}`}>
-            <div className="orbit-glow" />
-            <div className="orbit-ring" />
-            <div className="orbit-ring-inner" />
-            <div className="orbit-core">
-              <strong>{group.label}</strong>
-              <span>{group.items.length} skills</span>
-            </div>
-            <div className="orbit-spin">
-              {group.items.map((item) => {
-                const Icon = iconMap[item.icon] || SiJavascript
-                return (
-                  <div className="orbit-item" key={item.name}>
-                    <span className="orbit-chip">
-                      <span className={iconTone[item.icon] || 'tone-js'}>
-                        <Icon aria-hidden />
-                      </span>
-                      <span>{item.name}</span>
-                    </span>
-                  </div>
-                )
-              })}
-            </div>
+          <div className="skills-grid" id="skills-panel" role="tabpanel" aria-labelledby={`skill-tab-${group.id}`}>
+            {group.items.map((item) => {
+              const Icon = iconMap[item.icon] || SiJavascript
+              return (
+                <article className="card card-hover skill-tile" key={item.name}>
+                  <span className={`skill-tile-icon ${iconTone[item.icon] || 'tone-js'}`}>
+                    <Icon aria-hidden />
+                  </span>
+                  <span>{item.name}</span>
+                </article>
+              )
+            })}
           </div>
         </div>
       </div>

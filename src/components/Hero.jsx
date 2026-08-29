@@ -12,7 +12,7 @@ export default function Hero() {
     <section className="hero" id="home">
       <div className="container">
         <div className="hero-grid">
-          <div>
+          <div className="hero-copy">
             <p className="hero-available">
               <span className="dot-live" />
               {siteConfig.availability}

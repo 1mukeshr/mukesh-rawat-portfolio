@@ -1,4 +1,4 @@
-# Mukesh Rawat — Portfolio
+# Mukesh Rawat - Portfolio
 
 Personal portfolio for Mukesh Rawat, Senior Frontend UI Developer.
 

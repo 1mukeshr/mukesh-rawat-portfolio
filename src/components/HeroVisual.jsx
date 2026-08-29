@@ -18,7 +18,7 @@ export default function HeroVisual() {
       <div className="orbit-ring" />
       <div className="orbit-ring-inner" />
       <div className="orbit-core">
-        <BrandLogo className="brand-logo-core" stacked title="" />
+        <BrandLogo stacked title="" />
         <span>5+ years</span>
       </div>
       <div className="orbit-spin">

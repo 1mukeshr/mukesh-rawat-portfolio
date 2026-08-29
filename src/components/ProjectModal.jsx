@@ -1,8 +1,6 @@
 import { useEffect } from 'react'
 import { FaGithub } from 'react-icons/fa'
-import { SiVercel } from 'react-icons/si'
 import { FiArrowUpRight, FiX } from 'react-icons/fi'
-import { prettyUrl } from '../data/projects'
 
 export default function ProjectModal({ project, open, onClose }) {
   useEffect(() => {
@@ -47,20 +45,6 @@ export default function ProjectModal({ project, open, onClose }) {
               <li key={feature}>{feature}</li>
             ))}
           </ul>
-          <div className="project-urls">
-            {project.url ? (
-              <a className="project-url" href={project.url} target="_blank" rel="noreferrer">
-                <SiVercel aria-hidden />
-                <span>{prettyUrl(project.url)}</span>
-              </a>
-            ) : null}
-            {project.github ? (
-              <a className="project-url" href={project.github} target="_blank" rel="noreferrer">
-                <FaGithub aria-hidden />
-                <span>{prettyUrl(project.github)}</span>
-              </a>
-            ) : null}
-          </div>
           <div className="modal-links">
             {project.url ? (
               <a className="btn btn-primary" href={project.url} target="_blank" rel="noreferrer">

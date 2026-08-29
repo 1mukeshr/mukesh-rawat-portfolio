@@ -73,7 +73,7 @@ export const services = [
     id: 'ai',
     title: 'AI and Cursor Expert',
     description:
-      'AI-assisted frontend delivery in Cursor — faster UI build-out, cleaner refactors and practical agent workflows.',
+      'AI-assisted frontend delivery in Cursor - faster UI build-out, cleaner refactors and practical agent workflows.',
     icon: 'MdAutoAwesome',
   },
   {

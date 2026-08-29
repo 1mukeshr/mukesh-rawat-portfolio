@@ -38,7 +38,7 @@ export default function Contact() {
 
     const subject = encodeURIComponent(`${form.projectType || 'Project'} enquiry from ${form.name}`)
     const body = encodeURIComponent(
-      `${form.message}\n\nName: ${form.name}\nEmail: ${form.email}\nPhone: ${form.phone || '—'}\nProject type: ${form.projectType || '—'}`,
+      `${form.message}\n\nName: ${form.name}\nEmail: ${form.email}\nPhone: ${form.phone || '-'}\nProject type: ${form.projectType || '-'}`,
     )
     window.location.href = `mailto:${siteConfig.email}?subject=${subject}&body=${body}`
     setSubmitted(true)
@@ -53,16 +53,8 @@ export default function Contact() {
       <div className="section-inner">
         <div className="contact-board">
           <aside className="contact-intro">
-            <p className="kicker">10 — Contact</p>
-            <p className="contact-available">
-              <span className="dot-live" />
-              {siteConfig.availability}
-            </p>
-            <h2>Let’s work together</h2>
-            <p className="contact-lead">
-              Share a few details about the role or project. Email, WhatsApp or the form all reach
-              me directly.
-            </p>
+            <p className="kicker">10 - Contact</p>
+            <h2>Let's work together</h2>
 
             <div className="contact-quick">
               {emailLink ? (
@@ -120,9 +112,7 @@ export default function Contact() {
             <div className="contact-fields">
               <div className="contact-fields-pair">
                 <label className={`field${errors.name ? ' field-error' : ''}`}>
-                  <span className="field-label">
-                    Name <em>*</em>
-                  </span>
+                  <span className="field-label">Name</span>
                   <input
                     className="field-control"
                     name="name"
@@ -135,9 +125,7 @@ export default function Contact() {
                   {errors.name ? <span className="field-hint">{errors.name}</span> : null}
                 </label>
                 <label className={`field${errors.email ? ' field-error' : ''}`}>
-                  <span className="field-label">
-                    Email <em>*</em>
-                  </span>
+                  <span className="field-label">Email</span>
                   <input
                     className="field-control"
                     type="email"
@@ -183,9 +171,7 @@ export default function Contact() {
               </div>
 
               <label className={`field${errors.message ? ' field-error' : ''}`}>
-                <span className="field-label">
-                  Message <em>*</em>
-                </span>
+                <span className="field-label">Message</span>
                 <textarea
                   className="field-control"
                   name="message"
@@ -206,11 +192,9 @@ export default function Contact() {
               </button>
               {submitted ? (
                 <p className="alert" role="status">
-                  Thanks — your email client should open with the message ready to send.
+                  Thanks - your email client should open with the message ready to send.
                 </p>
-              ) : (
-                <p className="contact-form-note">Required fields are marked with *</p>
-              )}
+              ) : null}
             </div>
           </form>
         </div>

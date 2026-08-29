@@ -1,8 +1,8 @@
-import { FiArrowUp, FiArrowUpRight } from 'react-icons/fi'
+import { FiArrowUp } from 'react-icons/fi'
 import { useLocation, useNavigate } from 'react-router-dom'
 import BrandLogo from './common/BrandLogo'
 import { siteConfig } from '../data/config'
-import { contactLinks } from '../data/socials'
+import { socialLinks } from '../data/socials'
 
 export default function Footer() {
   const navigate = useNavigate()
@@ -26,73 +26,51 @@ export default function Footer() {
   return (
     <footer className="site-footer">
       <div className="section-inner">
-        <div className="footer-board">
-          <div className="footer-brand-block">
-            <div className="footer-brand">
-              <BrandLogo className="brand-logo-md" title="" />
-              <span>{siteConfig.role}</span>
-            </div>
+        <div className="footer-top-row">
+          <div className="footer-identity">
+            <BrandLogo className="brand-logo-md" title="" />
+            <p className="footer-role">{siteConfig.role}</p>
             <p className="footer-blurb">{copy.blurb}</p>
-            <p className="footer-available">
-              <span className="dot-live" />
-              {siteConfig.availability}
-            </p>
-            <div className="footer-actions">
-              <button className="btn btn-primary" type="button" onClick={() => go('#contact')}>
-                {copy.ctaLabel}
-                <FiArrowUpRight />
-              </button>
-              <a className="btn btn-ghost" href={siteConfig.resumeUrl}>
-                {copy.resumeLabel}
-              </a>
-            </div>
           </div>
 
-          <nav className="footer-col" aria-label={copy.exploreTitle}>
-            <h3>{copy.exploreTitle}</h3>
-            <ul className="footer-links">
-              {siteConfig.nav.map((item) => (
-                <li key={item.href}>
-                  <button type="button" onClick={() => go(item.href)}>
-                    {item.label}
-                  </button>
-                </li>
-              ))}
-            </ul>
-          </nav>
-
-          <div className="footer-col">
-            <h3>{copy.contactTitle}</h3>
-            <ul className="footer-links">
-              {contactLinks.map((item) => {
+          <div className="footer-side">
+            <a className="btn btn-ghost" href={siteConfig.resumeUrl}>
+              {copy.resumeLabel}
+            </a>
+            <div className="footer-socials">
+              {socialLinks.map((item) => {
                 const Icon = item.icon
                 const external = item.href.startsWith('http')
-
                 return (
-                  <li key={item.label}>
-                    <a
-                      href={item.href}
-                      target={external ? '_blank' : undefined}
-                      rel={external ? 'noreferrer' : undefined}
-                    >
-                      <span className={item.tone}>
-                        <Icon aria-hidden />
-                      </span>
-                      {item.value}
-                    </a>
-                  </li>
+                  <a
+                    key={item.label}
+                    className={`icon-btn ${item.tone}`}
+                    href={item.href}
+                    target={external ? '_blank' : undefined}
+                    rel={external ? 'noreferrer' : undefined}
+                    aria-label={item.label}
+                  >
+                    <Icon />
+                  </a>
                 )
               })}
-            </ul>
+            </div>
           </div>
         </div>
 
+        <nav className="footer-nav" aria-label={copy.exploreTitle}>
+          {siteConfig.nav.map((item) => (
+            <button key={item.href} type="button" onClick={() => go(item.href)}>
+              {item.label}
+            </button>
+          ))}
+        </nav>
+
         <div className="footer-bar">
           <p className="footer-copy">
-            © {year} {siteConfig.name}. All rights reserved.
+            © {year} {siteConfig.name}
           </p>
-          <button className="footer-top" type="button" onClick={toTop}>
-            {copy.topLabel}
+          <button className="icon-btn footer-top" type="button" onClick={toTop} aria-label={copy.topLabel}>
             <FiArrowUp />
           </button>
         </div>

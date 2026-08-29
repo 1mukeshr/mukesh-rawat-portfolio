@@ -1,10 +1,9 @@
 import { useState } from 'react'
 import { FaGithub } from 'react-icons/fa'
-import { SiVercel } from 'react-icons/si'
 import { FiArrowUpRight, FiLock } from 'react-icons/fi'
 import SectionHeading from './common/SectionHeading'
 import ProjectModal from './ProjectModal'
-import { prettyUrl, projects } from '../data/projects'
+import { projects } from '../data/projects'
 
 function BrowserShot({ project }) {
   const liveUrl = project.url
@@ -25,7 +24,7 @@ function BrowserShot({ project }) {
         ) : (
           <span className="browser-url">
             <FiLock />
-            <span>{project.displayUrl}</span>
+            <span>{project.name}</span>
           </span>
         )}
       </div>
@@ -38,7 +37,7 @@ function BrowserShot({ project }) {
           decoding="async"
         />
         <div className="project-shot-overlay">
-          <p>{liveUrl || project.displayUrl}</p>
+          {liveUrl ? <p>{liveUrl}</p> : null}
           {liveUrl ? (
             <a className="btn btn-primary" href={liveUrl} target="_blank" rel="noreferrer">
               Open URL
@@ -58,7 +57,7 @@ export default function Projects() {
     <section className="section" id="projects">
       <div className="section-inner">
         <SectionHeading
-          kicker="04 — Work"
+          kicker="04 - Work"
           title="Featured Projects"
           subtitle="Selected live work with public repositories and deployed URLs."
         />
@@ -80,20 +79,6 @@ export default function Projects() {
                         {item}
                       </span>
                     ))}
-                  </div>
-                  <div className="project-urls">
-                    {liveUrl ? (
-                      <a className="project-url" href={liveUrl} target="_blank" rel="noreferrer">
-                        <SiVercel aria-hidden />
-                        <span>{prettyUrl(liveUrl)}</span>
-                      </a>
-                    ) : null}
-                    {project.github ? (
-                      <a className="project-url" href={project.github} target="_blank" rel="noreferrer">
-                        <FaGithub aria-hidden />
-                        <span>{prettyUrl(project.github)}</span>
-                      </a>
-                    ) : null}
                   </div>
                   <div className="project-actions">
                     <button className="btn btn-primary" type="button" onClick={() => setActive(project)}>

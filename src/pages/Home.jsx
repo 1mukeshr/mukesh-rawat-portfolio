@@ -6,12 +6,14 @@ import Experience from '../components/Experience'
 import Projects from '../components/Projects'
 import Services from '../components/Services'
 import WhyWork from '../components/WhyWork'
-import Stats from '../components/Stats'
 import Process from '../components/Process'
 import Contact from '../components/Contact'
 import Footer from '../components/Footer'
+import { useSectionReveal } from '../hooks/useSectionReveal'
 
 export default function Home() {
+  useSectionReveal()
+
   return (
     <>
       <Navbar />
@@ -23,7 +25,6 @@ export default function Home() {
         <Projects />
         <Services />
         <WhyWork />
-        <Stats />
         <Process />
         <Contact />
       </main>

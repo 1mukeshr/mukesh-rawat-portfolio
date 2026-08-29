@@ -3,11 +3,11 @@ import SectionHeading from './common/SectionHeading'
 import { whyWork } from '../data/content'
 
 const icons = [
-  { icon: MdWorkOutline, tone: 'tone-ruby' },
-  { icon: MdPalette, tone: 'tone-pink' },
+  { icon: MdWorkOutline, tone: 'tone-ui' },
+  { icon: MdPalette, tone: 'tone-ui' },
   { icon: MdDevices, tone: 'tone-react' },
   { icon: MdAutoAwesome, tone: 'tone-ai' },
-  { icon: MdTrendingUp, tone: 'tone-pink' },
+  { icon: MdTrendingUp, tone: 'tone-speed' },
   { icon: MdCode, tone: 'tone-html' },
 ]
 
@@ -16,7 +16,7 @@ export default function WhyWork() {
     <section className="section" id="why">
       <div className="section-inner">
         <SectionHeading
-          kicker="08 — Approach"
+          kicker="08 - Approach"
           title="Why work with me"
           subtitle="A practical mix of UI craft, AI-assisted Cursor work, responsive delivery and frontend decisions that support real products."
         />
@@ -25,15 +25,12 @@ export default function WhyWork() {
             const meta = icons[index]
             const Icon = meta.icon
             return (
-              <article className={`card card-hover why-card${index === 0 ? ' is-current' : ''}`} key={item.title}>
-                <span className={`icon-well icon-well-md ${meta.tone}`}>
+              <article className="card card-hover why-card" key={item.title}>
+                <span className={`icon-well ${meta.tone}`}>
                   <Icon aria-hidden />
                 </span>
-                <div>
-                  <em>0{index + 1}</em>
-                  <h3>{item.title}</h3>
-                  <p>{item.description}</p>
-                </div>
+                <h3>{item.title}</h3>
+                <p>{item.description}</p>
               </article>
             )
           })}

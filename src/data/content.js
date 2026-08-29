@@ -44,7 +44,7 @@ export const whyWork = [
   {
     title: 'AI and Cursor Expert',
     description:
-      'AI-assisted frontend work in Cursor — faster implementation, cleaner iteration and production-ready UI.',
+      'AI-assisted frontend work in Cursor - faster implementation, cleaner iteration and production-ready UI.',
   },
   {
     title: 'Business-Oriented Development',
@@ -56,13 +56,6 @@ export const whyWork = [
     description:
       'Reusable components, readable structure and frontend code that teams can extend.',
   },
-]
-
-export const stats = [
-  { id: 'years', value: 5, suffix: '+', label: 'Years Experience', numeric: true },
-  { id: 'projects', display: 'Multiple', label: 'Web Projects', numeric: false },
-  { id: 'platforms', display: 'Web + App', label: 'Development', numeric: false },
-  { id: 'tech', value: 10, suffix: '+', label: 'Technologies', numeric: true },
 ]
 
 export const processSteps = [
